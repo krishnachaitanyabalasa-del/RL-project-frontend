@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>RLChat</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+  --purple: #7c3aed;
+  --purple-light: #8b5cf6;
+  --purple-bg: #ede9fe;
+  --purple-sidebar: #f5f3ff;
+  --purple-active: #ede9fe;
+  --user-bubble: #7c3aed;
+  --user-bubble2: #6d28d9;
+  --white: #ffffff;
+  --gray-50: #f9fafb;
+  --gray-100: #f3f4f6;
+  --gray-200: #e5e7eb;
+  --gray-300: #d1d5db;
+  --gray-400: #9ca3af;
+  --gray-500: #6b7280;
+  --gray-600: #4b5563;
+  --gray-700: #374151;
+  --gray-800: #1f2937;
+  --gray-900: #111827;
+  --font: 'Inter', sans-serif;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--gray-100);
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+}
+
+/* ── SIDEBAR ── */
+.sidebar {
+  width: 240px;
+  min-width: 240px;
+  background: var(--white);
+  border-right: 1px solid var(--gray-200);
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 22px 20px 20px;
+  border-bottom: 1px solid var(--gray-100);
+}
+
+.logo-icon {
+  width: 38px;
+  height: 38px;
+  background: var(--purple);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.logo-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--gray-900);
+}
+
+.logo-name span { color: var(--purple); }
+
+.sidebar-nav {
+  padding: 16px 12px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--gray-600);
+  cursor: pointer;
+  transition: all 0.15s;
+  user-select: none;
+}
+
+.nav-item:hover { background: var(--gray-50); color: var(--gray-800); }
+
+.nav-item.active {
+  background: var(--purple-active);
+  color: var(--purple);
+  font-weight: 600;
+}
+
+.nav-icon { font-size: 17px; width: 20px; text-align: center; }
+
+.sidebar-upgrade {
+  margin: 12px;
+  background: var(--purple-sidebar);
+  border: 1px solid #ddd6fe;
+  border-radius: 14px;
+  padding: 18px 16px;
+}
+
+.upgrade-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gray-700);
+  margin-bottom: 6px;
+}
+
+.upgrade-spark { color: var(--purple); font-size: 16px; }
+
+.upgrade-pro { color: var(--purple); }
+
+.upgrade-desc {
+  font-size: 12px;
+  color: var(--gray-500);
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+
+.btn-upgrade {
+  display: block;
+  width: 100%;
+  background: var(--purple);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 11px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: var(--font);
+  transition: background 0.15s;
+  text-align: center;
+}
+
+.btn-upgrade:hover { background: var(--user-bubble2); }
+
+/* ── MAIN ── */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: var(--white);
+  overflow: hidden;
+}
+
+/* Top bar */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 28px 14px;
+  border-bottom: 1px solid var(--gray-100);
+  flex-shrink: 0;
+}
+
+.topbar-left h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--gray-900);
+}
+
+.topbar-left p {
+  font-size: 13.5px;
+  color: var(--gray-500);
+  margin-top: 2px;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.btn-theme {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--gray-200);
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.btn-theme:hover { border-color: var(--purple); background: var(--purple-bg); }
+
+.user-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  padding: 6px 12px 6px 6px;
+  border-radius: 40px;
+  border: 1px solid var(--gray-200);
+  transition: all 0.15s;
+}
+
+.user-pill:hover { border-color: var(--purple-light); background: var(--purple-sidebar); }
+
+.user-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--purple);
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.user-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--gray-700);
+}
+
+.chevron { font-size: 11px; color: var(--gray-400); }
+
+/* ── CHAT + RIGHT PANEL ── */
+.chat-wrapper {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* Messages */
+.messages-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px 28px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.messages::-webkit-scrollbar { width: 4px; }
+.messages::-webkit-scrollbar-thumb { background: var(--gray-200); border-radius: 4px; }
+
+/* Message row */
+.msg-row { display: flex; gap: 14px; align-items: flex-start; }
+.msg-row.user { flex-direction: row-reverse; }
+
+.bot-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--purple-sidebar);
+  border: 2px solid #ddd6fe;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+  flex-shrink: 0;
+}
+
+.bubble-col { display: flex; flex-direction: column; gap: 5px; max-width: 58%; }
+.msg-row.user .bubble-col { align-items: flex-end; }
+
+.bubble {
+  padding: 14px 18px;
+  border-radius: 16px;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--gray-800);
+  background: var(--gray-50);
+  border: 1px solid var(--gray-100);
+}
+
+.bubble.user {
+  background: var(--user-bubble);
+  color: white;
+  border: none;
+  border-bottom-right-radius: 4px;
+}
+
+.bubble.bot { border-top-left-radius: 4px; }
+
+.msg-time {
+  font-size: 11.5px;
+  color: var(--gray-400);
+  padding: 0 2px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.msg-row.user .msg-time { justify-content: flex-end; }
+
+.tick { color: #a78bfa; font-size: 13px; }
+
+/* Typing */
+.typing-row { display: flex; gap: 14px; align-items: flex-start; }
+.typing-bubble {
+  background: var(--gray-50);
+  border: 1px solid var(--gray-100);
+  border-radius: 16px;
+  border-top-left-radius: 4px;
+  padding: 16px 20px;
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+}
+.typing-bubble span {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--purple);
+  animation: typingBounce 1.2s ease infinite;
+  opacity: 0.6;
+}
+.typing-bubble span:nth-child(2) { animation-delay: 0.15s; }
+.typing-bubble span:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes typingBounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.6; }
+  30% { transform: translateY(-5px); opacity: 1; }
+}
+
+/* Fade-in animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.msg-row, .typing-row { animation: fadeIn 0.25s ease forwards; }
+
+/* Input */
+.input-area {
+  padding: 14px 28px 20px;
+  flex-shrink: 0;
+  border-top: 1px solid var(--gray-100);
+}
+
+.input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1.5px solid var(--gray-200);
+  border-radius: 14px;
+  padding: 12px 14px 12px 18px;
+  background: white;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input-wrap:focus-within {
+  border-color: var(--purple-light);
+  box-shadow: 0 0 0 3px rgba(124,58,237,0.08);
+}
+
+.input-wrap input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 14.5px;
+  font-family: var(--font);
+  color: var(--gray-800);
+  background: transparent;
+}
+
+.input-wrap input::placeholder { color: var(--gray-400); }
+
+.btn-send {
+  width: 40px; height: 40px;
+  border-radius: 12px;
+  border: none;
+  background: var(--purple);
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.15s, transform 0.1s;
+}
+
+.btn-send:hover { background: var(--user-bubble2); }
+.btn-send:active { transform: scale(0.94); }
+.btn-send:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ── RIGHT PANEL ── */
+.right-panel {
+  width: 290px;
+  min-width: 290px;
+  border-left: 1px solid var(--gray-200);
+  background: var(--white);
+  overflow-y: auto;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.right-panel::-webkit-scrollbar { width: 3px; }
+.right-panel::-webkit-scrollbar-thumb { background: var(--gray-200); }
+
+/* Ideas card */
+.ideas-card {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: 16px;
+  padding: 18px;
+}
+
+.ideas-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.ideas-heart { color: var(--purple); font-size: 17px; }
+
+.ideas-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--gray-900);
+}
+
+.ideas-sub {
+  font-size: 12.5px;
+  color: var(--gray-500);
+  margin-bottom: 14px;
+}
+
+.idea-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--gray-100);
+  cursor: pointer;
+  transition: all 0.15s;
+  border-radius: 6px;
+  padding-left: 2px; padding-right: 2px;
+}
+
+.idea-item:last-child { border-bottom: none; }
+
+.idea-item:hover { background: var(--gray-50); padding-left: 8px; }
+
+.idea-text {
+  font-size: 13.5px;
+  color: var(--gray-700);
+  font-weight: 500;
+}
+
+.idea-arrow { color: var(--gray-400); font-size: 14px; }
+
+/* Conversations */
+.convos-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.convos-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--gray-900);
+}
+
+.view-all {
+  font-size: 13px;
+  color: var(--purple);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.view-all:hover { text-decoration: underline; }
+
+.convo-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 6px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.convo-item:hover { background: var(--gray-50); }
+
+.convo-dot {
+  width: 16px; height: 16px;
+  border: 2px solid var(--gray-300);
+  border-radius: 4px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.convo-info { flex: 1; min-width: 0; }
+
+.convo-name {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--gray-700);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.convo-time {
+  font-size: 11.5px;
+  color: var(--gray-400);
+  margin-top: 2px;
+}
+
+/* ── Intro welcome message ── */
+.welcome-msg {
+  background: white;
+  border: 1px solid var(--gray-100);
+  border-radius: 16px;
+  border-top-left-radius: 4px;
+  padding: 16px 20px;
+  max-width: 420px;
+}
+
+.welcome-msg p {
+  font-size: 14.5px;
+  color: var(--gray-800);
+  line-height: 1.65;
+  margin-bottom: 3px;
+}
+
+.welcome-msg .w-name {
+  font-weight: 700;
+  color: var(--gray-900);
+}
+
+@media (max-width: 960px) { .right-panel { display: none; } }
+@media (max-width: 680px) { .sidebar { display: none; } }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon">🧠</div>
+    <div class="logo-name">RL<span>Chat</span></div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-item active"><span class="nav-icon">💬</span> Chat</div>
+    <div class="nav-item" onclick="this.parentElement.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));this.classList.add('active')"><span class="nav-icon">➕</span> New Conversation</div>
+    <div class="nav-item" onclick="this.parentElement.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));this.classList.add('active')"><span class="nav-icon">🕐</span> History</div>
+    <div class="nav-item" onclick="this.parentElement.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));this.classList.add('active')"><span class="nav-icon">🔖</span> Saved</div>
+    <div class="nav-item" onclick="this.parentElement.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));this.classList.add('active')"><span class="nav-icon">👤</span> Profile</div>
+    <div class="nav-item" onclick="this.parentElement.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));this.classList.add('active')"><span class="nav-icon">⚙️</span> Settings</div>
+  </nav>
+
+  <div class="sidebar-upgrade">
+    <div class="upgrade-header">
+      <span class="upgrade-spark">✦</span>
+      Unlock more with <span class="upgrade-pro">&nbsp;RLChat Pro</span>
+    </div>
+    <div class="upgrade-desc">Faster responses, priority access, and more.</div>
+    <button class="btn-upgrade">Upgrade Now</button>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- Top bar -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <h2>👋 Hi there!</h2>
+      <p>How can I help you today?</p>
+    </div>
+    <div class="topbar-right">
+      <button class="btn-theme" title="Toggle theme" onclick="toggleTheme()">☀️</button>
+      <div class="user-pill">
+        <div class="user-avatar">A</div>
+        <span class="user-name">Alex</span>
+        <span class="chevron">▾</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chat + right panel -->
+  <div class="chat-wrapper">
+
+    <div class="messages-area">
+      <!-- Messages -->
+      <div class="messages" id="messages">
+
+        <!-- Welcome bot message -->
+        <div class="msg-row">
+          <div class="bot-avatar">🤖</div>
+          <div class="bubble-col">
+            <div class="welcome-msg">
+              <p>Hello! I'm <span class="w-name">RLChat 🧠</span></p>
+              <p>Ask me anything — I'm here to help!</p>
+            </div>
+            <div class="msg-time" id="init-time"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Input -->
+      <div class="input-area">
+        <div class="input-wrap">
+          <input
+            type="text"
+            id="user-input"
+            placeholder="Type your message..."
+            onkeydown="handleKey(event)"
+          />
+          <button class="btn-send" id="send-btn" onclick="sendMessage()" title="Send">
+            ➤
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <aside class="right-panel">
+
+      <!-- Ideas -->
+      <div class="ideas-card">
+        <div class="ideas-header">
+          <span class="ideas-heart">💜</span>
+          <span class="ideas-title">Need ideas?</span>
+        </div>
+        <div class="ideas-sub">Try asking one of these</div>
+
+        <div class="idea-item" onclick="fillInput('Suggest me some good foods')">
+          <span class="idea-text">Suggest me some good foods</span>
+          <span class="idea-arrow">›</span>
+        </div>
+        <div class="idea-item" onclick="fillInput('i need a place to dine in the center thats expensive')">
+          <span class="idea-text">i need a place to dine in the center thats expensive</span>
+          <span class="idea-arrow">›</span>
+        </div>
+        <div class="idea-item" onclick="fillInput('I am looking for a Chinese place in the centre.')">
+          <span class="idea-text">I am looking for a Chinese place in the centre.</span>
+          <span class="idea-arrow">›</span>
+        </div>
+        <div class="idea-item" onclick="fillInput('I am looking for places to go see good architecture in the centre of the city.')">
+          <span class="idea-text">I am looking for places to go see good architecture in the centre of the city.</span>
+          <span class="idea-arrow">›</span>
+        </div>
+      </div>
+
+      <!-- Conversations -->
+      <div>
+        <div class="convos-header">
+          <span class="convos-title">Your conversations</span>
+          <span class="view-all">View all</span>
+        </div>
+
+        <div class="convo-item">
+          <div class="convo-dot"></div>
+          <div class="convo-info">
+            <div class="convo-name">I'm looking for places to go see good architecture in the centre of the city.</div>
+            <div class="convo-time" id="ct1"></div>
+          </div>
+        </div>
+        <div class="convo-item">
+          <div class="convo-dot"></div>
+          <div class="convo-info">
+            <div class="convo-name">I need a hotel, so I will go with Ashley Hotel if it is in the moderate price range. I need to book for 5 nights.</div>
+            <div class="convo-time" id="ct2"></div>
+          </div>
+        </div>
+        <div class="convo-item">
+          <div class="convo-dot"></div>
+          <div class="convo-info">
+            <div class="convo-name">How does an AI learn?</div>
+            <div class="convo-time">2 days ago</div>
+          </div>
+        </div>
+      </div>
+
+    </aside>
+  </div>
+</main>
+
+<script>
+// ─────────────────────────────────────────────
+// CONFIG — point this to your Flask server
+// ─────────────────────────────────────────────
+const API_ENDPOINT = "https://nonexplanatory-hairy-rhys.ngrok-free.dev/chat";
+
+// ─────────────────────────────────────────────
+// Helpers
+// ─────────────────────────────────────────────
+function getTime() {
+  return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+}
+
+// Set init timestamps
+document.getElementById('init-time').textContent = getTime();
+document.getElementById('ct1').textContent = getTime();
+
+function handleKey(e) {
+  if (e.key === 'Enter') sendMessage();
+}
+
+function fillInput(text) {
+  document.getElementById('user-input').value = text;
+  document.getElementById('user-input').focus();
+}
+
+function scrollBottom() {
+  const m = document.getElementById('messages');
+  m.scrollTop = m.scrollHeight;
+}
+
+function escHtml(t) {
+  return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+// ─────────────────────────────────────────────
+// Append helpers
+// ─────────────────────────────────────────────
+function appendUser(text) {
+  const msgs = document.getElementById('messages');
+  const row = document.createElement('div');
+  row.className = 'msg-row user';
+  row.innerHTML = `
+    <div class="bubble-col">
+      <div class="bubble user">${escHtml(text)}</div>
+      <div class="msg-time">${getTime()} <span class="tick">✓✓</span></div>
+    </div>`;
+  msgs.appendChild(row);
+  scrollBottom();
+  addConvoHistory(text);
+}
+
+function appendTyping() {
+  const msgs = document.getElementById('messages');
+  const row = document.createElement('div');
+  row.className = 'typing-row';
+  row.id = 'typing-indicator';
+  row.innerHTML = `
+    <div class="bot-avatar">🤖</div>
+    <div class="typing-bubble"><span></span><span></span><span></span></div>`;
+  msgs.appendChild(row);
+  scrollBottom();
+}
+
+function removeTyping() {
+  const r = document.getElementById('typing-indicator');
+  if (r) r.remove();
+}
+
+function appendBot(text) {
+  const msgs = document.getElementById('messages');
+  const row = document.createElement('div');
+  row.className = 'msg-row';
+  row.innerHTML = `
+    <div class="bot-avatar">🤖</div>
+    <div class="bubble-col">
+      <div class="bubble bot">${escHtml(text)}</div>
+      <div class="msg-time">${getTime()}</div>
+    </div>`;
+  msgs.appendChild(row);
+  scrollBottom();
+}
+
+function appendError(msg) {
+  const msgs = document.getElementById('messages');
+  const row = document.createElement('div');
+  row.className = 'msg-row';
+  row.innerHTML = `
+    <div class="bot-avatar">⚠️</div>
+    <div class="bubble-col">
+      <div class="bubble bot" style="border-color:#fecaca;background:#fff5f5;color:#dc2626;">${msg}</div>
+      <div class="msg-time">${getTime()}</div>
+    </div>`;
+  msgs.appendChild(row);
+  scrollBottom();
+}
+
+// ─────────────────────────────────────────────
+// Convo sidebar history
+// ─────────────────────────────────────────────
+function addConvoHistory(text) {
+  // prepend to convos list
+  const convosSection = document.querySelector('.right-panel > div:last-child');
+  const item = document.createElement('div');
+  item.className = 'convo-item';
+  item.innerHTML = `
+    <div class="convo-dot"></div>
+    <div class="convo-info">
+      <div class="convo-name">${escHtml(text.slice(0,38))}${text.length>38?'…':''}</div>
+      <div class="convo-time">${getTime()}</div>
+    </div>`;
+  convosSection.insertBefore(item, convosSection.children[1]);
+}
+
+// ─────────────────────────────────────────────
+// Main send
+// ─────────────────────────────────────────────
+async function sendMessage() {
+  const input = document.getElementById('user-input');
+  const text = input.value.trim();
+  if (!text) return;
+
+  input.value = '';
+  document.getElementById('send-btn').disabled = true;
+  appendUser(text);
+  appendTyping();
+
+  try {
+    const res = await fetch(API_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: text })
+    });
+
+    if (!res.ok) throw new Error(`Server responded ${res.status}`);
+    const data = await res.json();
+    removeTyping();
+    appendBot(data.reply || data.response || "No response from model.");
+
+  } catch(err) {
+    removeTyping();
+    appendError(
+      `<strong>Cannot connect to RLChat server.</strong><br>` +
+      `Make sure your Flask server is running at <code>${API_ENDPOINT}</code><br>` +
+      `<span style="font-size:12px;color:#9ca3af">${err.message}</span>`
+    );
+  }
+
+  document.getElementById('send-btn').disabled = false;
+  input.focus();
+}
+
+// ─────────────────────────────────────────────
+// Light/dark toggle (minimal)
+// ─────────────────────────────────────────────
+let dark = false;
+function toggleTheme() {
+  dark = !dark;
+  document.querySelector('.btn-theme').textContent = dark ? '🌙' : '☀️';
+  document.body.style.filter = dark ? 'invert(1) hue-rotate(180deg)' : '';
+}
+</script>
+</body>
+</html>
